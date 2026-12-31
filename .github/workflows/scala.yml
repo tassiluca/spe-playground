@@ -28,7 +28,7 @@ jobs:
         run: sbt runMain hello
       - name: Compile, test, and lint
         if: false # currently skipped since it fails with windows-2025
-        uses: nicolasfara/build-check-deploy-sbt-action@1.0.39
+        uses: nicolasfara/build-check-deploy-sbt-action@1.0.44
         with:
           should-run-codecov: ${{ runner.os == 'Linux' }}
           codecov-directory: "target/"
