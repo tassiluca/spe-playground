@@ -15,6 +15,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6.0.2
+      - name: Compile, test, and lint
+        uses: nicolasfara/build-check-deploy-sbt-action@1.0.44
+        with:
+          should-run-codecov: ${{ runner.os == 'Linux' }}
+          codecov-directory: "target/"
+          check-command: sbt +scalafmtCheckAll +scalafmtSbtCheck '+scalafixAll --check' coverage +test +coverageAggregate
+          should-deploy: false
       - name: Setup sbt
         uses: sbt/setup-sbt@v1.6.1
       - name: Install LLVM
@@ -26,11 +33,3 @@ jobs:
         run: sbt compile
       - name: Execute
         run: sbt "runMain hello"
-      - name: Compile, test, and lint
-        if: false # currently skipped since it fails with windows-2025
-        uses: nicolasfara/build-check-deploy-sbt-action@1.0.39
-        with:
-          should-run-codecov: ${{ runner.os == 'Linux' }}
-          codecov-directory: "target/"
-          check-command: sbt +scalafmtCheckAll +scalafmtSbtCheck '+scalafixAll --check' coverage +test +coverageAggregate
-          should-deploy: false
