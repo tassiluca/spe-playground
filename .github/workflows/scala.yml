@@ -16,7 +16,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6.0.2
       - name: Setup sbt
-        uses: sbt/setup-sbt@v1.1.15
+        uses: sbt/setup-sbt@v1.6.1
       - name: Install LLVM
         if: ${{ contains(matrix.os, 'windows') }}
         uses: aminya/setup-cpp@v1.11.0
@@ -25,7 +25,7 @@ jobs:
       - name: Compile
         run: sbt compile
       - name: Execute
-        run: sbt runMain hello
+        run: sbt "runMain hello"
       - name: Compile, test, and lint
         if: false # currently skipped since it fails with windows-2025
         uses: nicolasfara/build-check-deploy-sbt-action@1.0.39
